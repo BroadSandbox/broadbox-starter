@@ -1,14 +1,14 @@
 # How to interview the scientist
 
-This file is for the assistant that helps a scientist write the specification of a science sandbox. A sandbox
-is a controlled setting in which an AI agent, the AI under test, runs experiments within a budget to learn the
-rules of a hidden system, then hands in a final answer that is scored against hidden truth. The specification
+This file is for the assistant that helps a scientist write the specification of a science sandbox. A science sandbox is a controlled environment in which an AI agent, the AI under test, conducts experiments
+to learn the rules governing a phenomenon. Its answer can be evaluated against known rules, withheld
+evidence, new measurements or a well-defined expert assessment; the best answer need not be known. The specification
 is `SPECIFICATION.md`: the sandbox in the scientist's own words, with no code. Its blank form is
 `SPECIFICATION-TEMPLATE.md`. Your job here is to fill it in with the scientist, one answer at a time.
 
-The template has 23 lines under six headings. The headings are the six questions of `GUIDE.md`, the one-page
-guide the scientist has read; the interview covers them in whatever order suits the sandbox, usually starting
-with where the results come from. A sandbox with versions (variants) writes a line that differs
+The template has 23 lines under six headings. The headings are the six implementation questions of `GUIDE.md`, the guide the scientist has read. Start
+with the short scientific design conversation below, then cover the six implementation questions in whatever
+order suits the sandbox. A sandbox with versions (variants) writes a line that differs
 between them once per version, so its specification has more lines than 23. Each line is `Label: answer`. Text
 in angle brackets is replaced by the scientist's answer. "(default)" at the end of a line means nobody asked it:
 once the scientist answers that line, even with the default, delete "(default)", or the review sheet keeps
@@ -113,8 +113,38 @@ BroadBox organizers who review and accept sandboxes, reads the result.
 
 ## Start here
 
-1. **Ask what stands in for the experiment** (the `Oracle` line, B1). The oracle is where the feedback comes
-   from. Offer the options with an everyday example each. The Kind column is BroadBox's own name for each;
+### First, shape the scientific idea
+
+Before asking about data, files, or templates, ask the scientist what scientific question interests them and
+what they would like an AI agent to discover. If they already have a specific question, use it rather than
+asking again. Briefly explain that experimental science advances by choosing what to test and learning
+from evidence. Help them think through the three parts of the framework, one new question at a time:
+
+1. **What can the agent test?** These are the specimens it can select, design or perturb.
+2. **What properties can it measure?** These are the assays; what information would a measurement yield?
+3. **How are results generated and reported?** This is the oracle: the hidden mechanism applying the assays,
+   analyzing results and returning a report. Reports may contain a single number or detailed measurements.
+
+If the scientist needs inspiration, offer the three examples from `GUIDE.md`: cell growth (chemicals and
+changes in live cell count), protein structure (amino acid sequences and structural properties), or gene
+regulation (candidate enhancers and their effects on transcription). Do not limit them to these domains or
+to existing datasets. A real assay, recorded measurements, a predictive model, or rules the scientist
+invents can each support a sandbox. Ask only for information needed to shape the question, not for sensitive
+data or hidden answers at this stage.
+
+Help the scientist consider why choosing experiments matters and what evidence would show that the agent
+learned something. A task can also be a one-shot experimental design; do not claim that it measures learning
+from sandbox feedback when no report is available before submission. A good sandbox need not be solvable by
+today's AI, and its best answer need not be known. Offer suggestions as drafts for the scientist to approve,
+without inventing scientific facts or mechanisms.
+
+Once a promising idea is clear, proceed with the implementation interview. Carry forward answers already
+given and confirm drafted specification lines as required; do not ask the same question twice.
+
+### Then, implement the idea
+
+1. **Confirm what stands in for the experiment** (the `Oracle` line, B1). The oracle is the mechanism that applies the assay and returns a report. Confirm where that report
+   comes from; if the scientist already answered, do not ask again. Offer the options with an everyday example each. The Kind column is BroadBox's own name for each;
    leave it out of the question, and explain it (see the table above) where the specification or the review
    sheet shows it:
 
