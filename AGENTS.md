@@ -12,7 +12,9 @@ in this repository are for you:
 - `REFERENCE.md`: the format of every file you write, with snippets that work. Open it when you write
   `sandbox.json`, `sandbox.py`, a strategy, a held-out file or a rubric.
 
-The scientist has read `GUIDE.md`, the one-page guide. It promised them:
+The scientist has read `GUIDE.md`, the guide. It promised them:
+- a short scientific design conversation grounded in specimens, assays and an oracle, before choosing an
+  implementation; start with what they would like the agent to discover, as described in `HELPER.md`;
 - one question at a time, covering six questions (the six headings of the specification), with no
   computational experience required;
 - where the feedback comes from: a table of measurements, a model trained on experimental data (damp), rules
@@ -35,15 +37,16 @@ The `AGENTS.md` files under `src/` are for the people who build BroadBox and do 
 
 ## Words used here
 
-- A **sandbox** is a controlled setting in which an AI agent runs experiments, within a budget, to learn the
-  rules of a system whose rules or data are hidden. People also call it a box.
+- A **sandbox** is a controlled environment in which an AI agent conducts experiments to learn the rules
+  governing a phenomenon. Experiments may be budgeted; the best answer need not be known. Some tasks
+  evaluate a final design without feedback during the run. People also call it a box.
 - **The agent** is the AI under test. It is never you.
 - The **scientist** knows the science. The **creator** is the scientist or the team. The **core team** is the
   BroadBox organizers who review and accept sandboxes.
 - The **specification** is `SPECIFICATION.md`: the sandbox in the scientist's own words, with no code.
-- The **oracle** is where the feedback comes from: recorded measurements, a predictive model trained on
-  experimental data, rules the team wrote, or a real lab. People who judge an answer are part of the evaluation,
-  never the oracle.
+- The **oracle** is the hidden mechanism that applies assays to specimens, analyzes results and returns a
+  report. It may use recorded measurements, a predictive model trained on experimental data, rules the team
+  wrote, or a real lab. People who judge an answer are part of the evaluation, never the oracle.
 - **Framing** is three separate answers: where the feedback comes from, what the hidden system is, and what the
   agent is told it is.
 - **Public** means treated as visible to the agent, and read by BroadBox's reviewers. It never means published
@@ -68,7 +71,7 @@ The `AGENTS.md` files under `src/` are for the people who build BroadBox and do 
 
 ## Where your work goes
 
-1. The interview's first question says what stands in for the experiment, and that picks the closest example
+1. The interview establishes what stands in for the experiment, and that picks the closest example
    (rule 4). Choose a short folder name yourself, such as `yeast-growth`; it need not equal the sandbox's
    `name`, which the scientist decides later. Create `sandboxes/` if it is missing and copy the whole folder:
    `cp -R examples/<example>/ sandboxes/<folder>/`. The copy's `private/` is kept out of version control.
