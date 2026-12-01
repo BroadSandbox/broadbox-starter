@@ -1,29 +1,29 @@
 # BroadBox sandbox starter
 
-BroadBox is the Broad Institute's collection of science sandboxes. A science sandbox is a controlled setting in
-which an AI agent runs a limited number of experiments to learn how a hidden system works, then hands in a final
-answer that is evaluated using known rules, withheld evidence, or new experiments, none of which it sees. This
-repository is where a scientist and their AI coding assistant build one: the scientist brings the science and
-answers questions in plain words, and the assistant writes everything else.
+BroadBox is the Broad Institute's collection of science sandboxes. A science sandbox is a controlled
+environment in which an AI agent conducts experiments to learn the rules governing a phenomenon. Start with
+a scientific question, the specimens the agent can test, the assays that measure them, and the oracle that
+applies the assays and returns a report. The scientist brings the science and answers questions in plain
+words; the coding assistant helps implement the sandbox.
 
 **Version 0.1, work in progress.**
 
 ## Start here
 
 1. Read the Google Doc [How to Build a Science Sandbox](https://docs.google.com/document/d/1PE90Qn3-cMQMPnsoSgdDD9romx-pJNCwydsmaFRuivw/edit).
-   Its first tab is the one-pager on what building one looks like, and the second is the setup guide. The same
+   Its first tab introduces the scientific framework and the implementation questions, and the second is the setup guide. The same
    text is in `GUIDE.md` and `SETUP.md` here.
 2. Follow the setup guide once, before the event.
 3. Open your coding assistant in this folder and tell it: "Read AGENTS.md and help me build my sandbox."
 
 **Want to start before the event?** Download `IDEA-HELPER.md`, upload it to any chat assistant (such as ChatGPT
-or Claude), and ask it to help you plan your sandbox. It interviews you and writes a first draft of your answers
-to the six questions, which you bring on Day 1.
+or Claude), and ask it to help you plan your sandbox. It helps shape your scientific idea and writes a first draft of your answers
+to the six implementation questions, which you bring on Day 1.
 
 ## What's in this repository
 
 ```
-GUIDE.md                   the one-pager (tab 1 of the Google Doc)
+GUIDE.md                   the scientific framework and build guide (tab 1 of the Google Doc)
 SETUP.md                   install steps (tab 2)
 IDEA-HELPER.md             upload to any chat assistant to plan before the event
 AGENTS.md                  the coding assistant's instructions; it reads this first

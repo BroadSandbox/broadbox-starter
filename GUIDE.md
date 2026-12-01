@@ -1,17 +1,41 @@
 # How to build a science sandbox
 
-A science sandbox is a controlled environment where an AI agent investigates a scientific question, often by
-independently running a limited number of experiments. Its final answer can be evaluated using known rules,
-withheld evidence, new measurements, or a well-defined expert assessment. The best answer need not be known. You provide the science, and an AI coding assistant
-turns your knowledge into a working sandbox. BroadBox is the Broad Institute's collection of these sandboxes,
-and the platform that runs and evaluates AI agents within them.
+Experimental science advances by asking questions of nature to learn its rules. A science sandbox is a
+controlled environment in which an AI agent conducts experiments to learn the rules governing a phenomenon.
+We are interested not only in what the agent achieves, but in what it learns and how that understanding
+guides its next experiments.
+
+Start with a scientific problem that interests you, and consider three questions:
+
+1. **What can the agent test?** The specimens it can select, design or perturb.
+2. **What properties can it measure?** The assays that ascertain properties of those specimens.
+3. **How are results generated and reported?** The oracle is the hidden mechanism that applies the assays,
+   analyzes the results and returns a report, from a single number to detailed measurements.
+
+### Three examples
+
+- **Cell growth.** Specimens: chemicals. Assay: expose cells to a chosen concentration and measure the change
+  in live cell count. Can the agent learn what governs drug sensitivity?
+- **Protein structure.** Specimens: amino acid sequences. Assay: determine protein structure. The report
+  might contain the fraction of residues in an alpha-helical conformation. Can the agent learn how sequence
+  relates to structure?
+- **Gene regulation (MPRA).** Specimens: candidate enhancer sequences. Assay: measure their effects on
+  transcription. Can the agent learn the principles governing regulatory activity?
+
+The oracle can use a physical experiment (wet), a model trained on experimental data (damp), or invented rules
+(dry); recorded measurements can also supply feedback. Choose a budget that makes experimental choices
+meaningful and a way to assess what the agent has learned. The best answer need not be known, and a good
+sandbox need not be solvable by today's AI.
+
+You provide the science; a coding assistant helps turn your ideas into a runnable sandbox. BroadBox supplies
+the platform for running and evaluating agents. See the [preprint](https://arxiv.org/abs/2608.30165) for the
+scientific framework.
 
 ## What building one looks like
 
-1. **You bring a question** and pick where the feedback comes from: measurements you already have or a model
-   trained on them (damp), rules you invent (dry), or a real lab (wet) that tests the agent's final design after
-   the run.
-2. **Your assistant interviews you,** covering the six questions below. No computational experience required.
+1. **You bring a question** and think through the specimens, assays and oracle. Your assistant helps you work
+   out how to assess the discovery.
+2. **Your assistant interviews you,** covering the six implementation questions below. No computational experience required.
 3. **It builds and tests.** It runs BroadBox's automatic checks, helps resolve technical and information-
    integrity issues, and shows you what the sandbox can and cannot yet demonstrate. Scientific advisories
    do not require an answer before submission. You confirm the review sheet.
@@ -20,7 +44,7 @@ and the platform that runs and evaluates AI agents within them.
 5. **You submit** 2 files: a public one with your specification and any code the agent can access, and a private
    one with your data and the answers used to score the agent, accessible only to the BroadBox core team.
 
-## The six questions
+## The six implementation questions
 
 The example is an imagined unpublished screen of 40 compounds at 8 doses in one cell line.
 
